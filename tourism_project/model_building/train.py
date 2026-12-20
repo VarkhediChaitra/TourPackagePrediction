@@ -87,7 +87,11 @@ def train_model(train_path, test_path, model_export_dir):
         mlflow.log_metric("f1_score", f1)
         
         # Log model object to MLflow
-        mlflow.sklearn.log_model(best_model, "model")
+        mlflow.sklearn.log_model(
+            best_model,
+            "model",
+            serialization_format=mlflow.sklearn.SERIALIZATION_FORMAT_CLOUDPICKLE,
+        )
         
         # Ensure target export directory exists
         os.makedirs(model_export_dir, exist_ok=True)
